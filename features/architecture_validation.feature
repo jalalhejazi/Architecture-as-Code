@@ -25,3 +25,21 @@ Feature: Architecture validation
     Given the "invalid" architecture example
     When the architecture is validated
     Then validation fails
+
+  Scenario Outline: Circular dependencies are rejected
+    Given the "valid" architecture example
+    And I introduce "<cycle>"
+    When the architecture is validated
+    Then validation fails with "circular dependency detected"
+
+    Examples:
+      | cycle                |
+      | self dependency      |
+      | two component cycle  |
+      | three component cycle|
+
+  Scenario: Acyclic dependency chains are accepted
+    Given the "valid" architecture example
+    And I introduce "acyclic dependency chain"
+    When the architecture is validated
+    Then validation succeeds

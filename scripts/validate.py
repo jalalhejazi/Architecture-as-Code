@@ -7,6 +7,34 @@ ALLOWED_TYPES = {"service", "database", "gateway", "queue"}
 ALLOWED_CLASSIFICATIONS = {"public", "internal", "restricted"}
 ALLOWED_PROTOCOLS = {"https", "postgresql+tls", "amqps"}
 
+def find_dependency_cycle(adjacency):
+    """Return one deterministic cycle path, or None, using iterative DFS."""
+    visited = set()
+    for start in sorted(adjacency):
+        if start in visited:
+            continue
+        active = {start: 0}
+        path = [start]
+        stack = [(start, iter(sorted(adjacency[start])))]
+        visited.add(start)
+        while stack:
+            node, neighbors = stack[-1]
+            neighbor = next(neighbors, None)
+            if neighbor is None:
+                stack.pop()
+                active.pop(node)
+                path.pop()
+                continue
+            if neighbor in active:
+                return path[active[neighbor]:] + [neighbor]
+            if neighbor not in visited:
+                visited.add(neighbor)
+                active[neighbor] = len(path)
+                path.append(neighbor)
+                stack.append((neighbor, iter(sorted(adjacency[neighbor]))))
+    return None
+
+
 def validate(model):
     """Return all structural and governance violations."""
     errors = []
@@ -41,6 +69,7 @@ def validate(model):
         if component.get("data_classification") == "restricted" and component.get("zone") == "public":
             errors.append(f"restricted data cannot be in public zone: {identifier}")
     by_id = {c["id"]: c for c in components if isinstance(c, dict) and isinstance(c.get("id"), str)}
+    adjacency = {identifier: set() for identifier in by_id}
     for i, rel in enumerate(relationships):
         if not isinstance(rel, dict):
             errors.append(f"relationships[{i}] must be an object")
@@ -52,9 +81,13 @@ def validate(model):
             errors.append(f"relationships[{i}] uses unapproved protocol")
         if not isinstance(rel.get("encrypted"), bool):
             errors.append(f"relationships[{i}].encrypted must be boolean")
-        if source in by_id and target in by_id:
+        if isinstance(source, str) and isinstance(target, str) and source in by_id and target in by_id:
+            adjacency[source].add(target)
             if by_id[source].get("zone") != by_id[target].get("zone") and rel.get("encrypted") is not True:
                 errors.append(f"cross-zone relationship must be encrypted: {source} -> {target}")
+    cycle = find_dependency_cycle(adjacency)
+    if cycle:
+        errors.append("circular dependency detected: " + " -> ".join(cycle))
     return errors
 
 def main():

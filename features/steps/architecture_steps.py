@@ -22,6 +22,16 @@ def introduce_violation(context, violation):
         "restricted public": lambda: model["components"][0].update(data_classification="restricted"),
         "unapproved protocol": lambda: model["relationships"][0].update(protocol="http"),
         "malformed model": lambda: model.update(components="invalid"),
+        "self dependency": lambda: model["relationships"].append(
+            {"source": "orders", "target": "orders", "protocol": "https", "encrypted": True}
+        ),
+        "two component cycle": lambda: model["relationships"].append(
+            {"source": "orders", "target": "api", "protocol": "https", "encrypted": True}
+        ),
+        "three component cycle": lambda: model["relationships"].append(
+            {"source": "orders-db", "target": "api", "protocol": "https", "encrypted": True}
+        ),
+        "acyclic dependency chain": lambda: None,
     }
     assert violation in changes, f"Unknown violation: {violation}"
     changes[violation]()
