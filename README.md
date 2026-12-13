@@ -24,6 +24,36 @@ The example validator checks declared architecture models against six governance
 
 These rules are implemented in `scripts/validate.py` and exercised through unit tests, executable Gherkin scenarios, end-to-end CLI tests, and GitHub Actions. See [architecture policies](policies/README.md) for rule details. Validation checks the declared model; it does not independently verify deployed infrastructure.
 
+## Behavior-Driven Development (BDD) with Gherkin
+
+![BDD and Gherkin: Given–When–Then scenarios connect to Behave step definitions, the Python architecture validator, and test results](docs/images/bdd-gherkin-workflow.svg)
+
+**What is BDD?** Behavior-Driven Development is a collaborative approach to specifying and checking expected behavior through concrete examples. In this repository, the examples describe how architecture policies should accept or reject declared architecture models.
+
+**What is Gherkin?** Gherkin is the readable language used to express these examples. `Feature` groups related behavior, `Scenario` describes one example, and **Given–When–Then** identifies the initial context, the action, and the expected outcome. `Scenario Outline` with an `Examples` table repeats the same steps for multiple policy violations.
+
+A real scenario from [`features/architecture_validation.feature`](features/architecture_validation.feature):
+
+```gherkin
+Scenario: Valid model is accepted
+  Given the "valid" architecture example
+  When the architecture is validated
+  Then validation succeeds
+```
+
+**How it executes:** [Behave step definitions](features/steps/architecture_steps.py) translate the Gherkin steps into Python. The `When` step calls the same [validator](scripts/validate.py) used by the CLI, and the `Then` step asserts the expected outcome. The feature also checks duplicate IDs, unknown dependencies, unencrypted cross-zone communication, restricted data in public zones, unapproved protocols, malformed models, circular dependencies, and valid acyclic chains.
+
+**Why use BDD here?** It makes architectural acceptance criteria understandable to architects, developers, and testers; it makes policy expectations repeatable; and it helps detect regressions in CI. The scenarios verify only the rules and cases they cover—not the actual security or compliance of deployed infrastructure.
+
+Run the executable scenarios locally:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m behave features --format progress
+```
+
+See [BDD testing documentation](docs/bdd-testing.md) for more details. **These tests are educational examples, not a production assurance program.**
+
 ## Hello World policy example
 
 An illustrative [Angular frontend → Node.js REST API → JSON file architecture](examples/hello-world/README.md) demonstrates compliant and noncompliant architecture JSON. The example uses an explicitly approved local `file` relationship for the Node.js service to read `hello.json`, alongside encrypted HTTPS for the browser-to-API connection.
