@@ -30,7 +30,7 @@ BDD helps business stakeholders, architects, developers, and testers agree on **
 
 **Agentic AI can help draft scenarios, implement code, run tests, and analyze GitHub CI feedback—but business acceptance criteria and approval still require independent human judgment.** Passing tests does not establish production compliance.
 
-**[Read BDD.md — Business, Technology, Gherkin, and Agentic AI](BDD.md)** for the illustrated guide, real repository examples, the Three Amigos collaboration practice, execution commands, limitations, and original references including Dan North and Cucumber.
+**[Read BDD.md — Aligning Business and Technology with Gherkin and Agentic AI](BDD.md)** for the illustrated guide, real repository examples, the Three Amigos collaboration practice, execution commands, limitations, and original references including Dan North and Cucumber.
 
 ## Hello World policy example
 
