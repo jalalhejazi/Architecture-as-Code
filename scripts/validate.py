@@ -5,7 +5,7 @@ from pathlib import Path
 
 ALLOWED_TYPES = {"service", "database", "gateway", "queue"}
 ALLOWED_CLASSIFICATIONS = {"public", "internal", "restricted"}
-ALLOWED_PROTOCOLS = {"https", "postgresql+tls", "amqps"}
+ALLOWED_PROTOCOLS = {"https", "postgresql+tls", "amqps", "file"}
 
 def find_dependency_cycle(adjacency):
     """Return one deterministic cycle path, or None, using iterative DFS."""
