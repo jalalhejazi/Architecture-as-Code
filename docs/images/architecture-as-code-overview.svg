@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Architecture as Code conceptual workflow</title>
+<desc id="desc">Principles, policies and decisions inform architecture models. Validation, executable Gherkin tests and governance are supported by three AI agents and a CI pipeline, producing reviewed architecture changes.</desc>
+<rect width="1200" height="650" fill="#f8fafc"/>
+<text x="600" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="40" font-weight="700" fill="#102a56">Architecture as Code</text>
+<text x="600" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#475569">Define · Validate · Test · Govern · Evolve</text>
+<rect x="35" y="135" width="230" height="300" rx="18" fill="#eaf2ff" stroke="#bfd5f5" stroke-width="2"/>
+<text x="150" y="173" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#153d78">Inputs</text>
+<g font-family="Arial" font-size="19" fill="#17345b"><text x="62" y="225">Architecture principles</text><text x="62" y="285">Governance policies</text><text x="62" y="345">Design decisions</text><text x="62" y="405">Requirements</text></g>
+<path d="M265 285 H312" stroke="#3476c5" stroke-width="5"/><path d="M300 275 L315 285 L300 295" fill="none" stroke="#3476c5" stroke-width="5"/>
+<rect x="320" y="135" width="615" height="300" rx="18" fill="#fff" stroke="#2466b2" stroke-width="3"/>
+<rect x="320" y="135" width="615" height="55" rx="16" fill="#2466b2"/><text x="628" y="170" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="white">Architecture-as-Code Repository</text>
+<rect x="345" y="230" width="180" height="155" rx="14" fill="#eaf2ff" stroke="#82ace0" stroke-width="2"/>
+<text x="435" y="280" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="#124b91">Architecture</text><text x="435" y="310" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="#124b91">Model</text><text x="435" y="345" text-anchor="middle" font-family="Arial" font-size="17" fill="#475569">JSON as data</text>
+<path d="M530 308 H570" stroke="#3476c5" stroke-width="4"/><path d="M560 298 L572 308 L560 318" fill="none" stroke="#3476c5" stroke-width="4"/>
+<g font-family="Arial" text-anchor="middle"><rect x="580" y="210" width="330" height="53" rx="12" fill="#eef2ff"/><text x="745" y="243" font-size="21" font-weight="bold" fill="#3730a3">Validation · Rules</text><rect x="580" y="272" width="330" height="53" rx="12" fill="#e9f9f0"/><text x="745" y="305" font-size="21" font-weight="bold" fill="#166534">Executable BDD · Gherkin</text><rect x="580" y="334" width="330" height="53" rx="12" fill="#f2edff"/><text x="745" y="367" font-size="21" font-weight="bold" fill="#6d28d9">Governance · Compliance</text></g>
+<path d="M935 285 H972" stroke="#3476c5" stroke-width="5"/><path d="M960 275 L975 285 L960 295" fill="none" stroke="#3476c5" stroke-width="5"/>
+<rect x="980" y="135" width="185" height="300" rx="18" fill="#e9f9f0" stroke="#b3e2c6" stroke-width="2"/>
+<text x="1072" y="173" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="#166534">Outcomes</text>
+<g font-family="Arial" font-size="17" fill="#14532d" text-anchor="middle"><text x="1072" y="225">Consistent designs</text><text x="1072" y="280">Automated checks</text><text x="1072" y="335">Team alignment</text><text x="1072" y="390">Safer delivery</text></g>
+<rect x="320" y="455" width="615" height="68" rx="15" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"/>
+<text x="350" y="482" font-family="Arial" font-size="21" font-weight="bold" fill="#4c1d95">AI Agents</text>
+<g font-family="Arial" font-size="16" fill="#4c1d95"><text x="350" y="505">Architecture Review</text><text x="555" y="505">Governance</text><text x="750" y="505">BDD Testing</text></g>
+<path d="M625 455 V437" stroke="#8b5cf6" stroke-width="4"/>
+<rect x="35" y="545" width="1130" height="75" rx="18" fill="#eaf2ff" stroke="#bfd5f5" stroke-width="2"/>
+<text x="65" y="590" font-family="Arial" font-size="23" font-weight="bold" fill="#124b91">CI/CD</text>
+<g font-family="Arial" font-size="20" fill="#17345b"><text x="205" y="590">Change (PR / Push)</text><text x="460" y="590">→</text><text x="505" y="590">Unit + Gherkin tests</text><text x="740" y="590">→</text><text x="782" y="590">Validate</text><text x="900" y="590">→</text><text x="942" y="590">Merge confidently</text></g>
+</svg>
