@@ -26,11 +26,47 @@ These rules are implemented in `scripts/validate.py` and exercised through unit 
 
 ## Behavior-Driven Development (BDD) with Gherkin
 
-BDD helps business stakeholders, architects, developers, and testers agree on **observable behavior** through concrete examples. Gherkin records these examples as **Given–When–Then** scenarios. In this learning repository, Behave executes the scenarios against the Python architecture validator.
+**Behavior-Driven Development (BDD)** is a way for business stakeholders, architects, developers, and testers to agree on what should happen in concrete situations before deciding how to implement it. **Gherkin** is the language used to record those examples. **Behave** is the Python tool that runs them as automated acceptance tests.
 
-**Agentic AI can help draft scenarios, implement code, run tests, and analyze GitHub CI feedback—but business acceptance criteria and approval still require independent human judgment.** Passing tests does not establish production compliance.
+In this repository, the behavior under test is the architecture validator’s decision: should it accept a declared architecture or reject it with a specific reason?
 
-**[Read BDD.md — Aligning Business and Technology with Gherkin and Agentic AI](BDD.md)** for the illustrated guide, real repository examples, the Three Amigos collaboration practice, execution commands, limitations, and original references including Dan North and Cucumber.
+### From an architecture rule to an executable example
+
+Take the rule **traffic between security zones must be encrypted**. The first scenario below checks that a valid model is accepted. The second checks what happens when encryption is removed from a cross-zone connection. Both are from the [architecture validation feature](features/architecture_validation.feature); the second shows one row from its `Examples` table expanded.
+
+```gherkin
+Scenario: Valid model is accepted
+  Given the "valid" architecture example
+  When the architecture is validated
+  Then validation succeeds
+
+Scenario: Reject an unencrypted cross-zone connection
+  Given the "valid" architecture example
+  And I introduce "unencrypted flow"
+  When the architecture is validated
+  Then validation fails with "cross-zone relationship"
+```
+
+- **Given** sets up the example: load the valid JSON model and, for the second case, change one relationship to unencrypted.
+- **When** runs the validator against that model.
+- **Then** checks the observable result: no violations for the valid model, or a diagnostic containing `cross-zone relationship` for the modified one.
+
+Behave matches each line to a [Python step definition](features/steps/architecture_steps.py). Those steps call the same [validator](scripts/validate.py) used by the CLI and assert on its returned violations. A `Scenario Outline` lets the feature reuse the same steps for several policy violations, with one run per row of its `Examples` table.
+
+### Run or extend the examples
+
+From the repository root with Python 3.11 or later:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m behave features --format progress
+```
+
+The [GitHub Actions workflow](.github/workflows/architecture-tests.yml) runs the same BDD suite on pushes and pull requests. The deliberately invalid models should be **rejected by the validator**; the scenarios pass when that rejection matches the expected result.
+
+For a new policy, agree on an example that should pass and one that should be rejected. Add a scenario or an `Examples` row, reusing existing steps when they fit. Unit tests check individual rules, BDD scenarios capture agreed acceptance criteria, and end-to-end tests verify the CLI's exit codes and output.
+
+These tests check **declared JSON models**, not whether deployed infrastructure follows the same rules. AI can help draft scenarios; people still decide whether the examples capture the right acceptance criteria. See [BDD.md](BDD.md) for the illustrated guide and the Three Amigos collaboration practice.
 
 ## Hello World policy example
 
