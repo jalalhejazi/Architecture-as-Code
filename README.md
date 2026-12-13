@@ -26,6 +26,8 @@ These rules are implemented in `scripts/validate.py` and exercised through unit 
 
 ## Behavior-Driven Development (BDD) with Gherkin
 
+**Origins and official references:** Behavior-Driven Development (BDD) was introduced by **Dan North**. Read his original explanation, [*Introducing BDD*](https://dannorth.net/introducing-bdd/). For the Gherkin language used in this repository, see the [official Cucumber Gherkin reference](https://cucumber.io/docs/gherkin/reference/). BDD and Gherkin are related but distinct: BDD is the collaborative development approach; Gherkin is a language for writing executable examples.
+
 ![BDD and Gherkin: Given–When–Then scenarios connect to Behave step definitions, the Python architecture validator, and test results](docs/images/bdd-gherkin-workflow.svg)
 
 **What is BDD?** Behavior-Driven Development is a collaborative approach to specifying and checking expected behavior through concrete examples. In this repository, the examples describe how architecture policies should accept or reject declared architecture models.
