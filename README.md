@@ -1,24 +1,26 @@
 # Architecture as Code
 
-A vendor-neutral, practical repository for expressing software architecture as version-controlled data, validating architectural rules, and keeping architectural decisions close to delivery.
+A conceptual approach to defining, managing, validating, and governing software architecture as code.
+
+This repository demonstrates that approach with version-controlled architecture models, executable policies, automated tests, and governance guidance. The examples and local Control-as-Service API illustrate the concepts; they are not a complete architecture management platform.
 
 ## Conceptual overview
 
 ![Architecture as Code conceptual overview](docs/images/architecture-as-code-overview.svg)
 
-Architecture principles, policies, decisions, and requirements inform machine-readable architecture models. The repository applies automated validation, executable BDD/Gherkin acceptance tests, and governance checks. Three repository agents support architecture review, governance, and testing. CI/CD runs checks on changes before merge.
+Architecture principles, policies, decisions, and requirements guide machine-readable models. The repository demonstrates how those models can be checked using policy validation, executable BDD/Gherkin acceptance tests, and CI/CD. Agent profiles provide examples of architecture review, governance, and testing roles; their presence does not mean they run automatically.
 
 ## Policy framework
 
 ![Architecture as Code policy framework](docs/images/policy-framework.svg)
 
-The policy engine validates architecture models against six governance rules: unique component identifiers, known dependency endpoints, approved communication protocols, encryption across security zones, restricted-data placement, and prevention of circular dependencies. A compliant model passes validation; violations produce actionable diagnostics, including a dependency-cycle path when relevant.
+The example validator checks declared architecture models against six governance rules: unique component identifiers, known dependency endpoints, approved communication protocols, encryption across security zones, restricted-data placement, and prevention of circular dependencies. A compliant model passes validation; violations produce actionable diagnostics, including a dependency-cycle path when relevant.
 
-These rules are enforced by `scripts/validate.py` and exercised through unit tests, executable Gherkin scenarios, end-to-end CLI tests, and GitHub Actions. See [architecture policies](policies/README.md) for rule details. Validation checks the declared model; it does not independently verify deployed infrastructure.
+These rules are implemented in `scripts/validate.py` and exercised through unit tests, executable Gherkin scenarios, end-to-end CLI tests, and GitHub Actions. See [architecture policies](policies/README.md) for rule details. Validation checks the declared model; it does not independently verify deployed infrastructure.
 
 ## Hello World policy example
 
-A concrete [Angular frontend → Node.js REST API → JSON file architecture](examples/hello-world/README.md) demonstrates compliant and noncompliant architecture JSON. The example uses an explicitly approved local `file` relationship for the Node.js service to read `hello.json`, alongside encrypted HTTPS for the browser-to-API connection.
+An illustrative [Angular frontend → Node.js REST API → JSON file architecture](examples/hello-world/README.md) demonstrates compliant and noncompliant architecture JSON. The example uses an explicitly approved local `file` relationship for the Node.js service to read `hello.json`, alongside encrypted HTTPS for the browser-to-API connection.
 
 ```bash
 python scripts/validate.py examples/hello-world/architecture.valid.json
@@ -29,7 +31,7 @@ The first command passes; the second intentionally fails with multiple policy vi
 
 ## Control-as-Service API (local demo)
 
-Run the architecture policy validator as a local HTTP service:
+The same validation logic is exposed through a local demonstration HTTP service:
 
 ```bash
 python -m scripts.control_service --host 127.0.0.1 --port 8080
@@ -90,7 +92,7 @@ Run E2E independently (Python 3.11+; no third-party packages required):
 python -m unittest discover -s e2e -p 'test_*.py' -v
 ```
 
-GitHub Actions runs **unit tests, executable Gherkin scenarios, E2E CLI tests, and architecture validation** on pushes and pull requests. [Workflow run #15](https://github.com/jalalhejazi/Architecture-as-Code/actions/runs/49109752912) completed successfully, including the E2E step.
+GitHub Actions is configured to run **unit tests, executable Gherkin scenarios, E2E CLI tests, Control-as-Service HTTP tests, and architecture validation** on pushes and pull requests. Check the [latest workflow runs](https://github.com/jalalhejazi/Architecture-as-Code/actions/workflows/architecture-tests.yml) for current results.
 
 See [E2E testing documentation](docs/end-to-end-testing.md) for acceptance criteria and limitations. These checks verify repository behavior, not deployed-system compliance or execution of the custom AI agents.
 
