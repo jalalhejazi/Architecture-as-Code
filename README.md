@@ -102,6 +102,25 @@ GitHub Actions is configured to run **unit tests, executable Gherkin scenarios, 
 
 See [E2E testing documentation](docs/end-to-end-testing.md) for acceptance criteria and limitations. These checks verify repository behavior, not deployed-system compliance or execution of the custom AI agents.
 
+## What would be required for production readiness?
+
+**This is a future-work checklist, not a claim that the repository is production-ready.** The current repository remains an AI-generated learning demonstration. Any real deployment would require a separately scoped engineering project, independent expert review, and evidence that the controls work in the target environment.
+
+- [ ] **Define the production use case and ownership.** Specify supported users, architecture-model boundaries, environments, availability targets, service-level objectives, maintainers, incident ownership, and an explicit threat model.
+- [ ] **Independently review all AI-generated content.** Have qualified engineers and security specialists review the source, policies, schemas, tests, diagrams, workflows, and licensing assumptions; establish human approval and change-control processes.
+- [ ] **Harden the Control-as-Service API.** Replace or properly harden the demonstration HTTP server; require TLS, authentication, authorization, request timeouts, rate limiting, payload limits, secure error handling, and safe network exposure.
+- [ ] **Make policy enforcement complete and predictable.** Establish a versioned policy catalog, formal rule definitions, clear applicability and exception handling, stable decision codes, and fail-closed behavior where appropriate. Address policy gaps such as restricting local `file` relationships to appropriate same-host contexts.
+- [ ] **Validate models against a maintained schema.** Enforce the full JSON schema at the service boundary; define versioning, migration, input normalization, and backward-compatibility guarantees. Add adversarial and malformed-input tests.
+- [ ] **Verify real deployed architecture.** Integrate with trustworthy infrastructure, configuration, and runtime evidence; detect drift between declared architecture and actual systems. A passing JSON model alone does **not** establish deployed compliance.
+- [ ] **Expand automated quality and security checks.** Add API integration and contract tests, property-based and fuzz testing, concurrency and load tests, dependency and secret scanning, static analysis, and independent penetration testing. Require passing protected-branch CI before merging.
+- [ ] **Secure the software supply chain.** Pin and regularly update dependencies and GitHub Actions, apply least-privilege CI permissions, protect branches, review third-party components, and produce traceable builds, provenance, and software bills of materials where appropriate.
+- [ ] **Engineer operations and reliability.** Add structured logs, metrics, tracing, audit trails, health/readiness probes, deployment automation, rollback procedures, backups where state is introduced, disaster-recovery planning, and incident-response runbooks.
+- [ ] **Address privacy, compliance, and governance.** Classify architecture metadata, establish retention and access rules, review applicable legal and regulatory requirements, define policy exceptions and approvals, and document who is accountable for control decisions.
+- [ ] **Publish a supported product contract.** Define supported Python/runtime versions, API versioning and OpenAPI specification, error semantics, installation and upgrade guides, compatibility policy, security reporting, and maintenance commitments.
+- [ ] **Complete a formal go-live assessment.** Run a pilot in an isolated environment, measure performance and false-positive/false-negative behavior, resolve critical findings, document residual risks, and obtain accountable human sign-off.
+
+**Production-readiness gate:** Do not remove the learning-only warning or deploy this repository to production based on passing tests alone. Production use would require all applicable controls above to be implemented, independently verified, and approved for a specific deployment context.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). New validation rules should include focused unit tests and executable Gherkin acceptance scenarios.
