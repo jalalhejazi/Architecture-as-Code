@@ -16,6 +16,17 @@ The policy engine validates architecture models against six governance rules: un
 
 These rules are enforced by `scripts/validate.py` and exercised through unit tests, executable Gherkin scenarios, end-to-end CLI tests, and GitHub Actions. See [architecture policies](policies/README.md) for rule details. Validation checks the declared model; it does not independently verify deployed infrastructure.
 
+## Hello World policy example
+
+A concrete [Angular frontend → Node.js REST API → JSON file architecture](examples/hello-world/README.md) demonstrates compliant and noncompliant architecture JSON. The example uses an explicitly approved local `file` relationship for the Node.js service to read `hello.json`, alongside encrypted HTTPS for the browser-to-API connection.
+
+```bash
+python scripts/validate.py examples/hello-world/architecture.valid.json
+python scripts/validate.py examples/hello-world/architecture.invalid.json
+```
+
+The first command passes; the second intentionally fails with multiple policy violations. These files model the architecture and do not implement a running Angular or Node.js application.
+
 ## Repository contents
 
 - `schemas/` — architecture model schema.
