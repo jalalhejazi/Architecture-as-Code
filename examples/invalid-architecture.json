@@ -1,0 +1,25 @@
+{
+  "name": "Noncompliant example",
+  "components": [
+    {
+      "id": "api",
+      "type": "gateway",
+      "zone": "public",
+      "data_classification": "restricted"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "zone": "private",
+      "data_classification": "restricted"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "api",
+      "target": "db",
+      "protocol": "http",
+      "encrypted": false
+    }
+  ]
+}

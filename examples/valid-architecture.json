@@ -1,0 +1,37 @@
+{
+  "name": "Order platform",
+  "components": [
+    {
+      "id": "api",
+      "type": "gateway",
+      "zone": "public",
+      "data_classification": "public"
+    },
+    {
+      "id": "orders",
+      "type": "service",
+      "zone": "private",
+      "data_classification": "internal"
+    },
+    {
+      "id": "orders-db",
+      "type": "database",
+      "zone": "private",
+      "data_classification": "restricted"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "api",
+      "target": "orders",
+      "protocol": "https",
+      "encrypted": true
+    },
+    {
+      "source": "orders",
+      "target": "orders-db",
+      "protocol": "postgresql+tls",
+      "encrypted": true
+    }
+  ]
+}
