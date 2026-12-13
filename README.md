@@ -8,6 +8,14 @@ A vendor-neutral, practical repository for expressing software architecture as v
 
 Architecture principles, policies, decisions, and requirements inform machine-readable architecture models. The repository applies automated validation, executable BDD/Gherkin acceptance tests, and governance checks. Three repository agents support architecture review, governance, and testing. CI/CD runs checks on changes before merge.
 
+## Policy framework
+
+![Architecture as Code policy framework](docs/images/policy-framework.svg)
+
+The policy engine validates architecture models against six governance rules: unique component identifiers, known dependency endpoints, approved communication protocols, encryption across security zones, restricted-data placement, and prevention of circular dependencies. A compliant model passes validation; violations produce actionable diagnostics, including a dependency-cycle path when relevant.
+
+These rules are enforced by `scripts/validate.py` and exercised through unit tests, executable Gherkin scenarios, end-to-end CLI tests, and GitHub Actions. See [architecture policies](policies/README.md) for rule details. Validation checks the declared model; it does not independently verify deployed infrastructure.
+
 ## Repository contents
 
 - `schemas/` — architecture model schema.
