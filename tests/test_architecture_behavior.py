@@ -81,5 +81,15 @@ class ArchitectureBehaviorTests(unittest.TestCase):
         self.assertTrue(any("unknown component" in e for e in errors))
         self.assertFalse(any("circular dependency" in e for e in errors))
 
+    def test_given_hello_world_file_access_when_validated_then_accepted(self):
+        model = json.loads((ROOT / "examples/hello-world/architecture.valid.json").read_text())
+        self.assertEqual([], validate(model))
+
+    def test_given_hello_world_policy_violations_when_validated_then_rejected(self):
+        model = json.loads((ROOT / "examples/hello-world/architecture.invalid.json").read_text())
+        errors = validate(model)
+        for expected in ("restricted data", "cross-zone relationship", "unapproved protocol", "circular dependency"):
+            self.assertTrue(any(expected in error for error in errors), errors)
+
 if __name__ == "__main__":
     unittest.main()
