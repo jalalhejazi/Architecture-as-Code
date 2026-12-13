@@ -72,5 +72,34 @@ class ArchitectureCliEndToEndTests(unittest.TestCase):
         self.assertEqual(2, result.returncode)
         self.assertIn("Usage:", result.stderr)
 
+    def test_given_circular_architecture_when_cli_runs_then_exits_one_with_cycle_path(self):
+        model = json.loads((EXAMPLES / "valid-architecture.json").read_text(encoding="utf-8"))
+        model["relationships"].append(
+            {"source": "orders-db", "target": "api", "protocol": "https", "encrypted": True}
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "circular.json"
+            path.write_text(json.dumps(model), encoding="utf-8")
+            result = self.run_cli(path)
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertIn("circular dependency detected:", result.stdout)
+        self.assertIn("api -> orders -> orders-db -> api", result.stdout)
+
+    def test_given_self_dependency_when_cli_runs_then_exits_one(self):
+        model = json.loads((EXAMPLES / "valid-architecture.json").read_text(encoding="utf-8"))
+        model["relationships"].append(
+            {"source": "orders", "target": "orders", "protocol": "https", "encrypted": True}
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "self.json"
+            path.write_text(json.dumps(model), encoding="utf-8")
+            result = self.run_cli(path)
+        self.assertEqual(1, result.returncode)
+        self.assertIn("orders -> orders", result.stdout)
+
+    def test_given_acyclic_model_when_cli_runs_then_exits_zero(self):
+        result = self.run_cli(EXAMPLES / "valid-architecture.json")
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
 if __name__ == "__main__":
     unittest.main()
