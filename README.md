@@ -16,6 +16,7 @@ Architecture principles, policies, decisions, and requirements inform machine-re
 - `policies/` — policy guidance.
 - `tests/` — Python unit tests.
 - `features/` — executable Gherkin scenarios and Behave step definitions.
+- `e2e/` — black-box end-to-end CLI verification (exit codes, output, error handling, and policy enforcement).
 - `docs/` — principles, governance, decisions, and testing guidance.
 - `.github/agents/` — custom architecture review, governance, and BDD test agent profiles.
 - `.github/workflows/` — CI checks.
@@ -28,6 +29,7 @@ Requires Python 3.11 or later.
 python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 python -m behave features --format progress
+python -m unittest discover -s e2e -p 'test_*.py' -v
 python scripts/validate.py examples/valid-architecture.json
 ```
 
@@ -38,6 +40,30 @@ python scripts/validate.py examples/invalid-architecture.json
 ```
 
 This last command is expected to exit with an error.
+
+## End-to-end (E2E) verification
+
+The E2E suite launches `scripts/validate.py` as a **separate process** to verify the complete command-line workflow, rather than only testing the validator function in isolation. It covers seven scenarios:
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Valid architecture | Exit code `0`; prints `PASS` |
+| Invalid architecture | Exit code `1`; reports policy violations |
+| Malformed JSON | Exit code `2`; reports input error |
+| Missing file | Exit code `2`; reports input error |
+| Insecure architecture change | Exit code `1`; rejects unencrypted cross-zone traffic |
+| Corrected architecture | Exit code `0`; accepts remediated model |
+| Missing CLI arguments | Exit code `2`; prints usage |
+
+Run E2E independently (Python 3.11+; no third-party packages required):
+
+```bash
+python -m unittest discover -s e2e -p 'test_*.py' -v
+```
+
+GitHub Actions runs **unit tests, executable Gherkin scenarios, E2E CLI tests, and architecture validation** on pushes and pull requests. [Workflow run #15](https://github.com/jalalhejazi/Architecture-as-Code/actions/runs/49109752912) completed successfully, including the E2E step.
+
+See [E2E testing documentation](docs/end-to-end-testing.md) for acceptance criteria and limitations. These checks verify repository behavior, not deployed-system compliance or execution of the custom AI agents.
 
 ## Contributing
 
