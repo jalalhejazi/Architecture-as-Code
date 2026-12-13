@@ -75,7 +75,8 @@
             "enum": [
               "https",
               "postgresql+tls",
-              "amqps"
+              "amqps",
+              "file"
             ]
           },
           "encrypted": {

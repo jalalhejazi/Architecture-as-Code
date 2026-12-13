@@ -1,0 +1,43 @@
+{
+  "name": "Hello World — Angular / Node.js / JSON file",
+  "components": [
+    {
+      "id": "angular-frontend",
+      "type": "gateway",
+      "zone": "public",
+      "data_classification": "public"
+    },
+    {
+      "id": "node-api",
+      "type": "service",
+      "zone": "private",
+      "data_classification": "internal"
+    },
+    {
+      "id": "hello-json",
+      "type": "database",
+      "zone": "public",
+      "data_classification": "restricted"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "angular-frontend",
+      "target": "node-api",
+      "protocol": "https",
+      "encrypted": false
+    },
+    {
+      "source": "node-api",
+      "target": "hello-json",
+      "protocol": "http",
+      "encrypted": false
+    },
+    {
+      "source": "node-api",
+      "target": "angular-frontend",
+      "protocol": "https",
+      "encrypted": true
+    }
+  ]
+}
