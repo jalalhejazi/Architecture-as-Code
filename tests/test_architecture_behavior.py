@@ -46,5 +46,40 @@ class ArchitectureBehaviorTests(unittest.TestCase):
         invalid = json.loads((ROOT / "examples/invalid-architecture.json").read_text())
         self.assertGreater(len(validate(invalid)), 0)
 
+    def test_given_self_dependency_when_validated_then_cycle_is_rejected(self):
+        self.model["relationships"].append(
+            {"source": "orders", "target": "orders", "protocol": "https", "encrypted": True}
+        )
+        self.assertIn("circular dependency detected: orders -> orders", validate(self.model))
+
+    def test_given_two_node_cycle_when_validated_then_cycle_path_is_reported(self):
+        self.model["relationships"].append(
+            {"source": "orders", "target": "api", "protocol": "https", "encrypted": True}
+        )
+        self.assertTrue(any("api -> orders -> api" in e for e in validate(self.model)))
+
+    def test_given_three_node_cycle_when_validated_then_rejected(self):
+        self.model["relationships"].append(
+            {"source": "orders-db", "target": "api", "protocol": "https", "encrypted": True}
+        )
+        self.assertTrue(any("circular dependency detected" in e for e in validate(self.model)))
+
+    def test_given_acyclic_chain_when_validated_then_accepted(self):
+        self.assertEqual([], validate(self.model))
+
+    def test_given_disconnected_acyclic_components_when_validated_then_accepted(self):
+        self.model["components"].append(
+            {"id": "audit", "type": "service", "zone": "private", "data_classification": "internal"}
+        )
+        self.assertEqual([], validate(self.model))
+
+    def test_given_unknown_endpoint_when_validated_then_no_false_cycle(self):
+        self.model["relationships"].append(
+            {"source": "orders-db", "target": "missing", "protocol": "https", "encrypted": True}
+        )
+        errors = validate(self.model)
+        self.assertTrue(any("unknown component" in e for e in errors))
+        self.assertFalse(any("circular dependency" in e for e in errors))
+
 if __name__ == "__main__":
     unittest.main()
