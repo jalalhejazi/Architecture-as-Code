@@ -4,6 +4,8 @@
 
 > **Learning and demonstration only — NOT FOR PRODUCTION USE.** This repository is an educational experiment. It is not a production-ready system and must not be used or relied upon in real-world production environments.
 
+> **AI-generated repository — GPT-6.2.** All repository content presented here—including the README, documentation, architecture models, JSON examples, policies, Python code, tests, workflows, diagrams, and GitHub-related changes—was created using the GPT-6.2 large language model through ChatGPT. This project intentionally demonstrates what an LLM can produce and manage through GitHub interactions. AI-generated content is not a guarantee of correctness, security, completeness, or suitability for production; independently verify any example before reuse.
+
 A conceptual approach to defining, managing, validating, and governing software architecture as code.
 
 **Purpose:** Explore and demonstrate the capabilities of ChatGPT using model GPT-6.2 to interact with GitHub—creating and updating files, generating code, working with commits and pull requests, reviewing CI results, and iterating on feedback. The architecture models, policies, tests, and local Control-as-Service API are teaching examples for observing this AI-assisted workflow, not a complete architecture management platform. Capabilities and outcomes shown here are specific to this experiment and should be independently reviewed and verified.
