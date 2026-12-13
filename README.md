@@ -1,8 +1,12 @@
 # Architecture as Code
 
+![Learning-only Architecture as Code demonstration: ChatGPT GPT-6.2 and GitHub](docs/images/learning-purpose-banner.svg)
+
+> **Learning and demonstration only — NOT FOR PRODUCTION USE.** This repository is an educational experiment. It is not a production-ready system and must not be used or relied upon in real-world production environments.
+
 A conceptual approach to defining, managing, validating, and governing software architecture as code.
 
-This repository demonstrates that approach with version-controlled architecture models, executable policies, automated tests, and governance guidance. The examples and local Control-as-Service API illustrate the concepts; they are not a complete architecture management platform.
+**Purpose:** Explore and demonstrate the capabilities of ChatGPT using model GPT-6.2 to interact with GitHub—creating and updating files, generating code, working with commits and pull requests, reviewing CI results, and iterating on feedback. The architecture models, policies, tests, and local Control-as-Service API are teaching examples for observing this AI-assisted workflow, not a complete architecture management platform. Capabilities and outcomes shown here are specific to this experiment and should be independently reviewed and verified.
 
 ## Conceptual overview
 
