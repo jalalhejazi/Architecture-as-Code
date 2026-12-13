@@ -57,8 +57,20 @@ class ControlServiceTests(unittest.TestCase):
         self.assertEqual(415, status)
 
     def test_oversized_body_returns_413(self):
-        status, _ = self.request("POST", "/controls/architecture/validate", b" " * (1024 * 1024 + 1))
-        self.assertEqual(413, status)
+        # Send only headers declaring an oversized body. The server must reject
+        # based on Content-Length before reading the body. Sending a full >1 MiB
+        # payload races the early rejection and can cause BrokenPipeError.
+        conn = http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)
+        try:
+            conn.putrequest("POST", "/controls/architecture/validate")
+            conn.putheader("Content-Type", "application/json")
+            conn.putheader("Content-Length", str(1024 * 1024 + 1))
+            conn.endheaders()
+            response = conn.getresponse()
+            self.assertEqual(413, response.status)
+            self.assertIn("error", json.loads(response.read()))
+        finally:
+            conn.close()
 
     def test_health(self):
         status, result = self.request("GET", "/health")
