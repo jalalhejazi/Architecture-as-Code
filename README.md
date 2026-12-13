@@ -27,6 +27,16 @@ python scripts/validate.py examples/hello-world/architecture.invalid.json
 
 The first command passes; the second intentionally fails with multiple policy violations. These files model the architecture and do not implement a running Angular or Node.js application.
 
+## Control-as-Service API (local demo)
+
+Run the architecture policy validator as a local HTTP service:
+
+```bash
+python -m scripts.control_service --host 127.0.0.1 --port 8080
+```
+
+Submit [Hello-World.json](examples/hello-world/Hello-World.json) to `POST /controls/architecture/validate` and receive `{"compliant":true,"violations":[]}` for a compliant architecture. See the [Control-as-Service guide](docs/control-as-service.md) for a complete curl example, error responses, and security limitations. This is a local demo without authentication or TLS, **not a production service**.
+
 ## Repository contents
 
 - `schemas/` — architecture model schema.
