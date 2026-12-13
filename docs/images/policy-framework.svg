@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Architecture as Code — Policy Framework</title>
+<desc id="desc">Architecture models pass through six governance policies: unique identifiers, known dependencies, approved protocols, encrypted cross-zone connections, restricted-data placement and circular dependency prevention. Validation passes or reports violations, and automated tests run in CI.</desc>
+<rect width="1200" height="700" fill="#f8fafc"/>
+<text x="600" y="58" font-family="Arial,sans-serif" font-size="35" font-weight="700" fill="#10214a" text-anchor="middle">Architecture as Code — Policy Framework</text>
+<text x="600" y="91" font-family="Arial,sans-serif" font-size="17" fill="#435574" text-anchor="middle">Automated rules for quality, security and governance</text>
+<rect x="28" y="147" width="274" height="410" rx="18" fill="#fff" stroke="#90a5c2" stroke-width="2"/>
+<text x="165" y="183" font-family="Arial" font-weight="700" font-size="22" fill="#10214a" text-anchor="middle">Architecture Model</text>
+<text x="165" y="208" font-family="Arial" font-size="16" fill="#435574" text-anchor="middle">(as code)</text>
+<rect x="105" y="253" width="120" height="58" rx="10" fill="#dbeafe" stroke="#3875b3" stroke-width="2"/>
+<text x="165" y="289" font-family="Arial" font-size="20" font-weight="700" fill="#10214a" text-anchor="middle">API</text>
+<path d="M165 311 V362 M165 362 H92 V399 M165 362 H238 V399" fill="none" stroke="#10214a" stroke-width="3"/>
+<rect x="45" y="399" width="106" height="62" rx="9" fill="#dcfce7" stroke="#43a36b" stroke-width="2"/>
+<rect x="179" y="399" width="106" height="62" rx="9" fill="#fef3c7" stroke="#d99a22" stroke-width="2"/>
+<text x="98" y="436" font-family="Arial" font-size="18" font-weight="700" fill="#10214a" text-anchor="middle">Service</text>
+<text x="232" y="436" font-family="Arial" font-size="17" font-weight="700" fill="#10214a" text-anchor="middle">Database</text>
+<text x="165" y="504" font-family="Arial" font-size="15" fill="#435574" text-anchor="middle">Components + relationships</text>
+<path d="M308 351 H346" stroke="#5578a8" stroke-width="6"/><path d="M346 351 l-15 -12 v24z" fill="#5578a8"/>
+<rect x="355" y="129" width="514" height="447" rx="20" fill="#fff" stroke="#7467d7" stroke-width="2"/>
+<text x="612" y="170" font-family="Arial" font-weight="700" font-size="27" fill="#10214a" text-anchor="middle">Policy Engine</text>
+<text x="612" y="196" font-family="Arial" font-size="15" fill="#435574" text-anchor="middle">Validate architecture against executable rules</text>
+<rect x="374" y="215" width="476" height="50" rx="10" fill="#e0f3e7"/><circle cx="399" cy="240" r="11" fill="#fff" stroke="#42638e" stroke-width="2"/><path d="M394 240 l4 4 7 -8" fill="none" stroke="#246b52" stroke-width="2"/><text x="422" y="236" font-family="Arial" font-size="17" font-weight="700" fill="#10214a">Unique component identifiers</text><text x="422" y="254" font-family="Arial" font-size="13" fill="#435574">No duplicate component IDs</text><rect x="374" y="272" width="476" height="50" rx="10" fill="#e1f1fb"/><circle cx="399" cy="297" r="11" fill="#fff" stroke="#42638e" stroke-width="2"/><path d="M394 297 l4 4 7 -8" fill="none" stroke="#246b52" stroke-width="2"/><text x="422" y="293" font-family="Arial" font-size="17" font-weight="700" fill="#10214a">Valid dependency references</text><text x="422" y="311" font-family="Arial" font-size="13" fill="#435574">Every endpoint exists</text><rect x="374" y="329" width="476" height="50" rx="10" fill="#e8ecff"/><circle cx="399" cy="354" r="11" fill="#fff" stroke="#42638e" stroke-width="2"/><path d="M394 354 l4 4 7 -8" fill="none" stroke="#246b52" stroke-width="2"/><text x="422" y="350" font-family="Arial" font-size="17" font-weight="700" fill="#10214a">Approved communication protocols</text><text x="422" y="368" font-family="Arial" font-size="13" fill="#435574">Only configured protocols allowed</text><rect x="374" y="386" width="476" height="50" rx="10" fill="#eee7ff"/><circle cx="399" cy="411" r="11" fill="#fff" stroke="#42638e" stroke-width="2"/><path d="M394 411 l4 4 7 -8" fill="none" stroke="#246b52" stroke-width="2"/><text x="422" y="407" font-family="Arial" font-size="17" font-weight="700" fill="#10214a">Encryption across security zones</text><text x="422" y="425" font-family="Arial" font-size="13" fill="#435574">Cross-zone flows must be encrypted</text><rect x="374" y="443" width="476" height="50" rx="10" fill="#fff0de"/><circle cx="399" cy="468" r="11" fill="#fff" stroke="#42638e" stroke-width="2"/><path d="M394 468 l4 4 7 -8" fill="none" stroke="#246b52" stroke-width="2"/><text x="422" y="464" font-family="Arial" font-size="17" font-weight="700" fill="#10214a">Restricted-data placement</text><text x="422" y="482" font-family="Arial" font-size="13" fill="#435574">Restricted data cannot be in public zones</text><rect x="374" y="500" width="476" height="50" rx="10" fill="#fce2e9"/><circle cx="399" cy="525" r="11" fill="#fff" stroke="#42638e" stroke-width="2"/><path d="M394 525 l4 4 7 -8" fill="none" stroke="#246b52" stroke-width="2"/><text x="422" y="521" font-family="Arial" font-size="17" font-weight="700" fill="#10214a">Circular dependency prevention</text><text x="422" y="539" font-family="Arial" font-size="13" fill="#435574">No cycles: A → B → C → A</text>
+<path d="M875 351 H912" stroke="#5578a8" stroke-width="6"/><path d="M912 351 l-15 -12 v24z" fill="#5578a8"/>
+<rect x="923" y="147" width="251" height="410" rx="18" fill="#fff" stroke="#90a5c2" stroke-width="2"/>
+<text x="1049" y="183" font-family="Arial" font-size="22" font-weight="700" fill="#10214a" text-anchor="middle">Validation Result</text>
+<rect x="940" y="229" width="217" height="112" rx="12" fill="#e1f5e8" stroke="#7abf94"/>
+<text x="1049" y="267" font-family="Arial" font-size="23" font-weight="700" fill="#176a3c" text-anchor="middle">✓ Compliant</text>
+<text x="1049" y="295" font-family="Arial" font-size="14" fill="#365b48" text-anchor="middle">All policies satisfied</text>
+<rect x="940" y="359" width="217" height="154" rx="12" fill="#ffe5e8" stroke="#e7a1ab"/>
+<text x="1049" y="398" font-family="Arial" font-size="23" font-weight="700" fill="#a52538" text-anchor="middle">✕ Violation</text>
+<text x="1049" y="430" font-family="Arial" font-size="14" fill="#663b45" text-anchor="middle">Cycle detected</text>
+<text x="1049" y="452" font-family="Arial" font-size="14" fill="#663b45" text-anchor="middle">Unapproved protocol</text>
+<text x="1049" y="474" font-family="Arial" font-size="14" fill="#663b45" text-anchor="middle">Unsafe data placement</text>
+<rect x="28" y="600" width="1146" height="75" rx="17" fill="#e5f1fb"/>
+<text x="125" y="631" font-family="Arial" font-size="18" font-weight="700" fill="#10214a" text-anchor="middle">Workflow</text>
+<text x="125" y="653" font-family="Arial" font-size="14" fill="#435574" text-anchor="middle">Architecture as Code</text>
+<text x="690" y="645" font-family="Arial" font-size="22" font-weight="700" fill="#17466d" text-anchor="middle">Model  →  Validate  →  Test  →  CI/CD  →  Govern</text>
+</svg>
