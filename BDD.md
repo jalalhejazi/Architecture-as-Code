@@ -94,6 +94,51 @@ python -m behave features --format progress
 
 See [BDD testing details](docs/bdd-testing.md) and the [BDD workflow diagram](docs/images/bdd-gherkin-workflow.svg).
 
+## BDD in the age of Agentic AI
+
+**Does BDD still work with Agentic AI? Yes.** BDD remains a useful way to agree on the behavior a system must exhibit. AI agents can accelerate implementation and verification, but they do not replace the people responsible for deciding whether the expected behavior actually meets a business need.
+
+**BDD defines the intended behavior; Agentic AI can help implement and check it.** This is a complementary relationship, not a replacement for business discovery.
+
+### Traditional BDD versus Agentic AI-assisted BDD
+
+| Activity | Traditional BDD | Agentic AI-assisted BDD |
+| --- | --- | --- |
+| Discover requirements | Business, development, and testing collaborate | Agents can propose questions, ambiguities, and edge cases for people to assess |
+| Write examples | Team agrees on Gherkin or other examples | Agents draft scenarios; stakeholders review and approve them |
+| Implement behavior | Developers write and review code | Agents propose or edit code, subject to review |
+| Execute tests | CI and test runners execute scenarios | Agents can invoke runners and inspect failures |
+| Maintain tests | Teams update scenarios as requirements evolve | Agents can suggest updates, with human approval of changed expectations |
+| Accept outcomes | Accountable people decide whether requirements are met | **Human accountability remains essential** |
+
+### Example workflow using this repository
+
+Consider the business requirement: **Restricted customer data must not be exposed in a public architecture zone.**
+
+1. **Business and architecture stakeholders agree on the rule.** A model containing restricted data in a public zone must be rejected.
+2. **BDD expresses the acceptance criterion.** A Gherkin scenario specifies the starting model, the validation action, and the expected rejection.
+3. **An AI agent can propose implementation changes.** It may update `scripts/validate.py`, step definitions, and relevant test cases.
+4. **Automated tools execute the tests.** Behave and GitHub Actions provide feedback on the proposed changes.
+5. **Humans review the evidence and approve or reject the change.** A pull request is a useful review checkpoint, not proof of correctness.
+
+The existing repository demonstrates **parts** of this workflow through ChatGPT-generated artifacts, GitHub interactions, Gherkin, and CI. It is **not** a continuously running autonomous agentic BDD system.
+
+### Why BDD can matter even more when AI generates code
+
+AI-generated code can compile and pass tests while still implementing a misunderstood business requirement. BDD helps by keeping **agreed acceptance criteria separate from the implementation** and by making the intended outcomes explicit.
+
+There is also a risk of **self-confirming tests**: if one agent invents the requirement, writes the implementation, and writes the tests, all three can share the same misunderstanding. Independent stakeholder validation of expected behavior, human code review, and negative and boundary-case testing help reduce that risk.
+
+The purpose is **not to generate as many Gherkin scenarios as possible**. It is to preserve meaningful conversations about business behavior, then use automation where it provides repeatable evidence. Some technical requirements are better expressed using other test formats.
+
+### Proposed learning exercise: Agentic AI + BDD + Architecture as Code
+
+A future exercise could ask GPT-6.2 to propose a policy scenario, prepare corresponding Python changes, run the Behave tests, inspect CI results, and open a GitHub pull request. A human would approve the requirement and independently review the result.
+
+This is a **proposed exercise**, not a claim that the repository already operates an autonomous agent. It would demonstrate both the capabilities and limitations of AI-assisted engineering.
+
+**Key principle:** Business stakeholders own the *why* and *what*; BDD makes expected behavior explicit; technology and AI agents help implement the *how*; independent tests and human reviewers evaluate the evidence.
+
 ## What BDD does — and does not — prove
 
 BDD can improve communication, clarify acceptance criteria, make architectural decisions traceable, and catch regressions when scenarios are executed repeatedly.
