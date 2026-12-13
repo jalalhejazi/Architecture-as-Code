@@ -104,6 +104,8 @@ See [E2E testing documentation](docs/end-to-end-testing.md) for acceptance crite
 
 ## What would be required for production readiness?
 
+![Production readiness roadmap: twelve engineering and governance requirements](docs/images/production-readiness.svg)
+
 **This is a future-work checklist, not a claim that the repository is production-ready.** The current repository remains an AI-generated learning demonstration. Any real deployment would require a separately scoped engineering project, independent expert review, and evidence that the controls work in the target environment.
 
 - [ ] **Define the production use case and ownership.** Specify supported users, architecture-model boundaries, environments, availability targets, service-level objectives, maintainers, incident ownership, and an explicit threat model.
