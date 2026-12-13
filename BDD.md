@@ -1,8 +1,8 @@
-# Behavior-Driven Development (BDD): Connecting Business and Technology
+# Behavior-Driven Development (BDD): Aligning Business and Technology
 
 > **Learning and demonstration only.** This document and the repository's examples were generated using ChatGPT GPT-6.2 as an experiment in AI-assisted GitHub workflows. They are not a production assurance program.
 
-![BDD connects business goals and technology implementation through executable Gherkin examples](docs/images/bdd-business-technology.svg)
+![BDD aligns business goals and technology implementation through executable Gherkin examples](docs/images/bdd-business-technology.svg)
 
 ## What is BDD?
 
@@ -23,7 +23,7 @@ BDD was introduced by **Dan North**. Read his original article: [Introducing BDD
 | `Then` | Observable expected outcome | Validation succeeds |
 | `Scenario Outline` + `Examples` | Reuse a scenario with different inputs | Duplicate IDs, unknown dependencies |
 
-## Why BDD connects Business with Technology
+## Why BDD aligns Business and Technology
 
 Business stakeholders tend to express **outcomes, rules, risks, and value**. Technology teams implement **code, APIs, architecture, and tests**. Without shared examples, a technically correct implementation may still misunderstand the intended business requirement.
 
@@ -145,7 +145,7 @@ BDD can improve communication, clarify acceptance criteria, make architectural d
 
 However, **passing a Gherkin test only shows that the tested implementation produced the expected result for that example**. It does not establish that the business requirement is complete, the policy is universally correct, or the real deployed infrastructure matches the declared architecture. Human review, broader testing, operational controls, and independent verification remain necessary.
 
-**Takeaway:** BDD connects Business and Technology by transforming jointly agreed business expectations into concrete examples that developers can implement and testers can execute. In this repository, architecture policies are the bridge between business risk and executable technical validation.
+**Takeaway:** BDD aligns Business and Technology by transforming jointly agreed business expectations into concrete examples that developers can implement and testers can execute. In this repository, architecture policies are the bridge between business risk and executable technical validation.
 
 ## References
 
