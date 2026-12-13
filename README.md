@@ -26,37 +26,11 @@ These rules are implemented in `scripts/validate.py` and exercised through unit 
 
 ## Behavior-Driven Development (BDD) with Gherkin
 
-**[Read the complete BDD guide: How BDD connects Business and Technology](BDD.md)** — including a visual explanation, Gherkin examples, the Three Amigos, executable test workflow, and official references.
+BDD helps business stakeholders, architects, developers, and testers agree on **observable behavior** through concrete examples. Gherkin records these examples as **Given–When–Then** scenarios. In this learning repository, Behave executes the scenarios against the Python architecture validator.
 
-**Origins and official references:** Behavior-Driven Development (BDD) was introduced by **Dan North**. Read his original explanation, [*Introducing BDD*](https://dannorth.net/introducing-bdd/). For the Gherkin language used in this repository, see the [official Cucumber Gherkin reference](https://cucumber.io/docs/gherkin/reference/). BDD and Gherkin are related but distinct: BDD is the collaborative development approach; Gherkin is a language for writing executable examples.
+**Agentic AI can help draft scenarios, implement code, run tests, and analyze GitHub CI feedback—but business acceptance criteria and approval still require independent human judgment.** Passing tests does not establish production compliance.
 
-![BDD and Gherkin: Given–When–Then scenarios connect to Behave step definitions, the Python architecture validator, and test results](docs/images/bdd-gherkin-workflow.svg)
-
-**What is BDD?** Behavior-Driven Development is a collaborative approach to specifying and checking expected behavior through concrete examples. In this repository, the examples describe how architecture policies should accept or reject declared architecture models.
-
-**What is Gherkin?** Gherkin is the readable language used to express these examples. `Feature` groups related behavior, `Scenario` describes one example, and **Given–When–Then** identifies the initial context, the action, and the expected outcome. `Scenario Outline` with an `Examples` table repeats the same steps for multiple policy violations.
-
-A real scenario from [`features/architecture_validation.feature`](features/architecture_validation.feature):
-
-```gherkin
-Scenario: Valid model is accepted
-  Given the "valid" architecture example
-  When the architecture is validated
-  Then validation succeeds
-```
-
-**How it executes:** [Behave step definitions](features/steps/architecture_steps.py) translate the Gherkin steps into Python. The `When` step calls the same [validator](scripts/validate.py) used by the CLI, and the `Then` step asserts the expected outcome. The feature also checks duplicate IDs, unknown dependencies, unencrypted cross-zone communication, restricted data in public zones, unapproved protocols, malformed models, circular dependencies, and valid acyclic chains.
-
-**Why use BDD here?** It makes architectural acceptance criteria understandable to architects, developers, and testers; it makes policy expectations repeatable; and it helps detect regressions in CI. The scenarios verify only the rules and cases they cover—not the actual security or compliance of deployed infrastructure.
-
-Run the executable scenarios locally:
-
-```bash
-python -m pip install -r requirements-dev.txt
-python -m behave features --format progress
-```
-
-See [BDD testing documentation](docs/bdd-testing.md) for more details. **These tests are educational examples, not a production assurance program.**
+**[Read BDD.md — Business, Technology, Gherkin, and Agentic AI](BDD.md)** for the illustrated guide, real repository examples, the Three Amigos collaboration practice, execution commands, limitations, and original references including Dan North and Cucumber.
 
 ## Hello World policy example
 
