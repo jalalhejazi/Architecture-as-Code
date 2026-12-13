@@ -18,5 +18,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run executable Gherkin
         run: python -m behave features --format progress
+      - name: Run end-to-end CLI tests
+        run: python -m unittest discover -s e2e -p 'test_*.py' -v
       - name: Validate architecture
         run: python scripts/validate.py examples/valid-architecture.json
